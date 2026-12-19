@@ -1,0 +1,663 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+/* FairPay practical toolkit */
+.tool-intro{margin-bottom:24px}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;display:grid;gap:12px;align-content:start;min-width:0}
+.tool-card p,.tool-card li{font-size:.95rem}
+.tool-card ul{padding-left:20px;margin:0;display:grid;gap:7px}
+.tool-card .eyebrow{font-size:.7rem}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tool-card button,.action-btn{font:inherit;font-weight:600;background:var(--closed);color:white;border:0;border-radius:7px;padding:11px 14px;cursor:pointer}
+.tool-card button.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.tool-card button:hover,.action-btn:hover{filter:brightness(1.08)}
+.tool-card textarea{min-height:110px;resize:vertical;font:inherit;font-size:.95rem;padding:10px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.result-box{padding:14px;border-radius:8px;background:var(--bg);border:1px solid var(--line);overflow-wrap:anywhere;white-space:pre-wrap;font-size:.95rem}
+.check-list{display:grid;gap:10px}
+.check-list label{display:flex;grid-template-columns:auto 1fr;align-items:start;gap:10px;font-weight:400}
+.check-list input{width:auto;margin-top:5px}
+.small-note{font-size:.82rem;color:var(--muted)}
+.status{font-size:.88rem;color:var(--closed);min-height:1.2em}
+.table-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:600px){.field-row{grid-template-columns:1fr}.tool-card{padding:17px}}
+
+</style></head><body>
+<title>FairPay — Women's Wage Toolkit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout concept: a ledger-style explainer. Hero shows the thesis as two pay columns (100 vs the amount women receive), then charts alternate with plain-language sections. Violet = gap already closed, amber = pay or parity still missing. */
+:root {
+  --bg: #F5F6F9;
+  --surface: #FFFFFF;
+  --ink: #141B2D;
+  --muted: #566079;
+  --line: #DCE0EA;
+  --track: #E6E9F0;
+  --closed: #5B3E96;
+  --gap: #D68A00;
+  --gap-tint: #F6E6C4;
+  --gap-ink: #8A5400;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1424; --surface: #151C30; --ink: #EEF0F6; --muted: #A3AAC0; --line: #2A3350;
+    --track: #232B44; --closed: #A98BE6; --gap: #F0B03A; --gap-tint: #3A3020; --gap-ink: #F0B03A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1424; --surface: #151C30; --ink: #EEF0F6; --muted: #A3AAC0; --line: #2A3350;
+  --track: #232B44; --closed: #A98BE6; --gap: #F0B03A; --gap-tint: #3A3020; --gap-ink: #F0B03A;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 56px;
+}
+.wrap { max-width: 1040px; margin-inline: auto; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 800; }
+h2 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); font-weight: 800; }
+h3 { font-size: 1.15rem; font-weight: 600; letter-spacing: 0; }
+p { margin: 0; max-width: 65ch; }
+a { color: var(--closed); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--gap); outline-offset: 2px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* top bar */
+.top { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.brand { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; }
+.top nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.9rem; }
+.top nav a { color: var(--muted); text-decoration: none; }
+.top nav a:hover { color: var(--ink); text-decoration: underline; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; padding-block: 56px 48px; }
+.hero > * { min-width: 0; }
+.hero h1 { margin-block: 14px 20px; }
+.hero .lede { font-size: 1.15rem; color: var(--ink); }
+.hero .src { margin-top: 14px; font-size: 0.85rem; color: var(--muted); }
+.hero-fig { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px 16px 14px; }
+.hero-fig svg { width: 100%; height: auto; display: block; }
+.hero-fig figcaption { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+.svg-t { font-family: var(--font-mono); fill: var(--ink); }
+.svg-s { font-family: var(--font-body); fill: var(--muted); }
+
+/* sections */
+section { padding-block: 56px; border-top: 1px solid var(--line); }
+.sec-head { display: grid; gap: 14px; margin-bottom: 28px; }
+.prose { display: grid; gap: 16px; }
+
+/* definitions table */
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 0.95rem; }
+th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; white-space: nowrap; }
+td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* chart blocks */
+.chart { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px 22px 16px; display: grid; gap: 16px; }
+.chart > * { min-width: 0; }
+.chart h3 { font-size: 1.1rem; }
+.chart .sub { font-size: 0.88rem; color: var(--muted); margin-top: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 0.84rem; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend i { width: 14px; height: 8px; border-radius: 2px; display: inline-block; }
+.rows { display: grid; gap: 18px; }
+.row { display: grid; gap: 6px; }
+.row .lab { display: flex; justify-content: space-between; gap: 12px; font-size: 0.95rem; font-weight: 500; }
+.row .lab small { font-weight: 400; color: var(--muted); font-size: 0.8rem; text-align: right; }
+.track { position: relative; height: 14px; border-radius: 3px; background: var(--track); }
+.fill { position: absolute; inset: 0 auto 0 0; border-radius: 3px 4px 4px 3px; }
+.fill.closed { background: var(--closed); }
+.fill.gap { background: var(--gap); }
+.track.remaining { background: var(--gap-tint); }
+.val { position: absolute; top: 50%; transform: translateY(-50%); font-family: var(--font-mono); font-size: 0.85rem; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+.val.in { transform: translateY(-50%); right: 8px; color: #fff; }
+.axis { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); padding-top: 2px; }
+details.data { font-size: 0.88rem; }
+details.data summary { cursor: pointer; color: var(--muted); }
+details.data table { min-width: 0; margin-top: 8px; font-size: 0.88rem; }
+.note { font-size: 0.84rem; color: var(--muted); max-width: 70ch; }
+
+/* two-up layouts */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.pair > * { min-width: 0; }
+.stack { display: grid; gap: 24px; }
+
+/* causes */
+.causes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0; border-top: 1px solid var(--line); }
+.cause { padding: 22px 24px 22px 0; border-bottom: 1px solid var(--line); display: grid; gap: 8px; align-content: start; }
+.cause p { font-size: 0.97rem; color: var(--ink); }
+.cause .tag { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gap-ink); }
+
+/* India facts */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.fact { padding: 18px 20px; border-right: 1px solid var(--line); display: grid; gap: 2px; align-content: start; }
+.fact:last-child { border-right: 0; }
+.fact .big { font-family: var(--font-display); font-size: 2.2rem; font-weight: 800; line-height: 1.05; }
+.fact .what { font-size: 0.88rem; color: var(--muted); }
+
+/* myths */
+.myths { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.myth { display: grid; grid-template-columns: 1fr 1.5fr; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+.myth > * { min-width: 0; }
+.myth .claim { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; line-height: 1.25; }
+.myth .claim span { display: block; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 400; margin-bottom: 4px; }
+.myth p { font-size: 0.97rem; }
+
+/* calculator */
+.calc { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 24px; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 32px; }
+.calc > * { min-width: 0; }
+.calc form { display: grid; gap: 16px; align-content: start; }
+label { font-size: 0.88rem; font-weight: 600; display: grid; gap: 6px; }
+input, select { font: inherit; font-size: 1rem; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); width: 100%; }
+.out { display: grid; gap: 0; align-content: start; }
+.out .line { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.out .line span:first-child { color: var(--muted); font-size: 0.92rem; }
+.out .line .mono { font-weight: 500; text-align: right; }
+.out .line.hl .mono { color: var(--gap-ink); font-size: 1.2rem; }
+
+/* what helps */
+.helps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px 32px; }
+.helps div { display: grid; gap: 6px; align-content: start; }
+.helps p { font-size: 0.96rem; }
+
+/* sources */
+.sources { display: grid; gap: 8px; padding: 0; margin: 0; list-style: none; font-size: 0.92rem; }
+.sources li { padding-left: 0; }
+.sources small { color: var(--muted); display: block; }
+footer { padding-top: 32px; font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--line); }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .hero { grid-template-columns: 1fr; gap: 28px; padding-block: 36px 32px; }
+  .pair, .calc, .myth { grid-template-columns: 1fr; gap: 20px; }
+  .calc { padding: 18px; }
+  .chart { padding: 18px 16px 14px; }
+  section { padding-block: 40px; }
+  .fact { border-right: 0; border-bottom: 1px solid var(--line); }
+  .fact:last-child { border-bottom: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fill { transition: width 0.6s ease; }
+}
+</style>
+
+<div class="wrap">
+
+  <header class="top">
+    <span class="brand">FairPay <span style="color:var(--closed)">/ WOMEN’S WAGE TOOLKIT</span></span>
+    <nav aria-label="Sections">
+      <a href="#meaning">What it is</a>
+      <a href="#world">World</a>
+      <a href="#causes">Causes</a>
+      <a href="#india">India</a>
+      <a href="#calculator">Pay calculator</a>
+      <a href="#toolkit">Wage toolkit</a>
+      <a href="#solutions">What helps</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Know your worth · Understand the numbers · Prepare your next step</div>
+      <h1>Fair pay should not be a privilege.</h1>
+      <p class="lede">A practical, India-focused guide to understanding the gender pay gap, estimating its impact, keeping a wage record, and preparing to ask for fair pay.</p><p class="note" style="margin-top:12px">The statistics below come from the supplied explainer and use different years and definitions. They describe group-level averages—not what any individual woman should earn.</p>
+      <p class="src">India figure: ILO Global Wage Report 2018–19, the latest India-specific hourly estimate found while researching this page.</p>
+    </div>
+    <figure class="hero-fig" style="margin:0">
+      <svg viewBox="0 0 360 310" role="img" aria-label="Two columns of hourly pay. A man earns 100 rupees, a woman earns 66, leaving a gap of 34.">
+        <line x1="20" y1="260" x2="340" y2="260" stroke="var(--line)" stroke-width="2"/>
+        <!-- man: 100 -> 200px tall, baseline 260, top 60 -->
+        <rect x="58" y="60" width="96" height="200" rx="4" fill="var(--track)"/>
+        <rect x="58" y="60" width="96" height="200" rx="4" fill="var(--ink)" opacity="0.82"/>
+        <!-- woman: 66 -> 132px, top 128; gap 34 -> 68px from 60 to 128 -->
+        <rect x="206" y="128" width="96" height="132" rx="4" fill="var(--closed)"/>
+        <rect x="206" y="60" width="96" height="68" rx="4" fill="var(--gap-tint)" stroke="var(--gap)" stroke-width="2" stroke-dasharray="6 5"/>
+        <text x="106" y="46" text-anchor="middle" class="svg-t" font-size="22" font-weight="500">₹100</text>
+        <text x="254" y="46" text-anchor="middle" class="svg-t" font-size="22" font-weight="500">₹66</text>
+        <text x="254" y="100" text-anchor="middle" class="svg-t" font-size="18" fill="var(--gap-ink)" style="fill:var(--gap-ink)">₹34 gap</text>
+        <text x="106" y="284" text-anchor="middle" class="svg-s" font-size="15">Man</text>
+        <text x="254" y="284" text-anchor="middle" class="svg-s" font-size="15">Woman</text>
+        <text x="180" y="304" text-anchor="middle" class="svg-s" font-size="12">Hourly pay, India, scaled to 100</text>
+      </svg>
+      <figcaption>Illustration of the ILO's 34% hourly gap for India. Not a payslip from any one worker.</figcaption>
+    </figure>
+  </div>
+
+  <section id="meaning">
+    <div class="sec-head">
+      <div class="eyebrow">What it is</div>
+      <h2>One gap, several ways to measure it</h2>
+      <p>The gender pay gap compares what women earn with what men earn, usually as a share of men's pay. Reports give very different numbers because they measure different things, so check the definition before comparing two figures.</p>
+    </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Ways of measuring the pay gap">
+      <table>
+        <thead><tr><th>Measure</th><th>What it compares</th><th>What to remember</th></tr></thead>
+        <tbody>
+          <tr><td>Hourly gap</td><td>Pay per hour worked, all employees</td><td>Removes the effect of women working fewer paid hours. Used by the ILO for India.</td></tr>
+          <tr><td>Monthly gap</td><td>Pay per month, all employees</td><td>Larger than the hourly gap, because women more often work part time.</td></tr>
+          <tr><td>Median full-time gap</td><td>The middle full-time salary for men and for women</td><td>The OECD's standard measure. It leaves out part-time work, so it can look smaller.</td></tr>
+          <tr><td>Adjusted gap</td><td>Women and men in the same job, with the same experience</td><td>What is left after job and hours are matched. It is often a good guide to direct unequal pay.</td></tr>
+          <tr><td>Parity score</td><td>A 0 to 100% index where 100% means equal</td><td>Used by the World Economic Forum. A higher score is better. It is not a percentage of pay.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="world">
+    <div class="sec-head">
+      <div class="eyebrow">The world</div>
+      <h2>Schools and clinics are nearly equal. Pay and power are not.</h2>
+      <p>The World Economic Forum's 2026 report covers 145 economies. It found the overall gender gap 69.2% closed, with 120 years to full parity at the current pace. Education and health are close to equal. The economy and politics are far behind.</p>
+    </div>
+    <div class="stack">
+      <div class="chart" id="chart-wef"></div>
+      <div class="pair">
+        <div class="chart" id="chart-gap"></div>
+        <div class="chart" id="chart-oecd"></div>
+      </div>
+      <div class="chart" id="chart-years"></div>
+    </div>
+  </section>
+
+  <section id="causes">
+    <div class="sec-head">
+      <div class="eyebrow">The wage problem</div>
+      <h2>Why women are paid less</h2>
+      <p>There is no single cause. Part of the gap comes from where women work and how many paid hours they can take on. Part remains when women and men do the same work. The ILO found that women are paid less even in countries where they are better educated than men, and even within the same broad occupations.</p>
+    </div>
+    <div class="causes">
+      <div class="cause"><span class="tag">Where women work</span><h3>Lower-paid sectors and jobs</h3><p>Women are concentrated in sectors that pay less. Work done mostly by women, such as care and domestic work, is often valued below work done mostly by men.</p></div>
+      <div class="cause"><span class="tag">Time</span><h3>Unpaid care work</h3><p>Women carry most household and care duties. That limits paid hours, interrupts careers and pushes many women into part-time or flexible jobs.</p></div>
+      <div class="cause"><span class="tag">Hours and contracts</span><h3>Part-time and informal work</h3><p>Part-time work is more common among women. In India the gap for part-time women workers is reported at about 42%, against about 34% for full-time women workers. Most women in India work in the informal sector, where pay is rarely recorded or protected.</p></div>
+      <div class="cause"><span class="tag">Same job</span><h3>Unequal pay for equal work</h3><p>Even when women match men on education and role, the gap does not close. Researchers describe a sticky floor in India, where women at the low end of the pay scale see the biggest gap.</p></div>
+      <div class="cause"><span class="tag">Seniority</span><h3>Fewer women in top roles</h3><p>Women have gained ground in senior business and government posts since 2006, but they remain under-represented in the roles that carry the most pay and influence.</p></div>
+      <div class="cause"><span class="tag">Norms</span><h3>Women's pay seen as extra</h3><p>In many Indian households men are treated as the main earner and women's income as a supplement. That weakens women's bargaining power when pay is set.</p></div>
+    </div>
+  </section>
+
+  <section id="india">
+    <div class="sec-head">
+      <div class="eyebrow">India</div>
+      <h2>Fewer women are paid, and those who are paid earn less</h2>
+      <p>India has two linked problems. Few women are in paid work at all, and those who are earn well below men. The WEF's 2026 report places India 131st of 145 economies overall and 143rd on economic participation and opportunity.</p>
+    </div>
+    <div class="stack">
+      <div class="facts">
+        <div class="fact"><span class="big mono">131<span style="font-size:1.1rem;color:var(--muted)"> / 145</span></span><span class="what">India's overall rank, Global Gender Gap Index 2026</span></div>
+        <div class="fact"><span class="big mono">64.5%</span><span class="what">of India's overall gender gap closed</span></div>
+        <div class="fact"><span class="big mono">41.2%</span><span class="what">India's economic participation parity score</span></div>
+        <div class="fact"><span class="big mono">34.8%</span><span class="what">Female labour force participation in the PLFS figure cited by Drishti IAS</span></div>
+      </div>
+      <div class="chart" id="chart-india"></div>
+      <div class="pair">
+        <div class="prose">
+          <h3>Rural wages</h3>
+          <p>Kerala, Tamil Nadu and Andhra Pradesh pay rural men the highest daily wages in India. They also show the widest gender gap, with women's average wage below 60% of men's.</p>
+          <p>Reporting from Tamil Nadu adds that caste compounds the gap, with Dalit women reported to earn less than dominant-caste women for the same skills and job.</p>
+        </div>
+        <div class="prose">
+          <h3>The law</h3>
+          <p>Article 39 of the Constitution directs the state toward equal pay for equal work for men and women, and an Equal Remuneration law backs it. Reporting in The Leaflet says the law is mostly observed in its breach.</p>
+          <p>Much of women's work, especially in agriculture and at home, is not counted or paid, which keeps official gap estimates low.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="myths">
+    <div class="sec-head">
+      <div class="eyebrow">Common answers</div>
+      <h2>Three explanations that do not settle it</h2>
+    </div>
+    <div class="myths">
+      <div class="myth"><div class="claim"><span>Claim</span>Women are paid less because they are less educated.</div><p>In many countries women are better educated than men and still earn lower wages. In India the education gap has narrowed sharply, and the pay gap is still visible among women with higher education.</p></div>
+      <div class="myth"><div class="claim"><span>Claim</span>It is only about women choosing different jobs.</div><p>Job choice explains part of the gap, but the ILO found women earning less than men inside the same broad occupational categories. Whatever is left after job, hours and education are matched points to unequal treatment.</p></div>
+      <div class="myth"><div class="claim"><span>Claim</span>This is a problem of poorer countries.</div><p>Among OECD countries, mostly wealthy ones, the median full-time gap averages around 12%. South Korea's was about 29% in 2023. No economy has fully closed the gap.</p></div>
+    </div>
+  </section>
+
+  <section id="calculator">
+    <div class="sec-head">
+      <div class="eyebrow">Try it</div>
+      <h2>What a gap does to one salary</h2>
+      <p>Pick a measured gap and enter a monthly pay figure. The tool applies that average gap to the figure, to show the scale. It does not predict any one person's pay.</p>
+    </div>
+    <div class="calc">
+      <form id="calc-form" onsubmit="return false">
+        <label for="pay">Monthly pay of a man in the role (₹)
+          <input id="pay" type="number" min="0" step="1000" value="40000" inputmode="numeric">
+        </label>
+        <label for="basis">Gap to apply
+          <select id="basis">
+            <option value="34">India, hourly: 34% (ILO 2018–19)</option>
+            <option value="22">World, monthly: 22% (ILO 2018–19)</option>
+            <option value="16">World, hourly: 16% (ILO 2018–19)</option>
+            <option value="12">OECD median full-time: about 12%</option>
+          </select>
+        </label>
+        <p class="note">Example values. Replace the pay figure with your own to see the scale.</p>
+      </form>
+      <div class="out" aria-live="polite">
+        <div class="line"><span>Woman's monthly pay at this gap</span><span class="mono" id="o-w">–</span></div>
+        <div class="line"><span>Missing each month</span><span class="mono" id="o-m">–</span></div>
+        <div class="line"><span>Missing each year</span><span class="mono" id="o-y">–</span></div>
+        <div class="line"><span>Missing over a 30-year career, no raises</span><span class="mono" id="o-c">–</span></div>
+        <div class="line hl"><span>Extra days she must work to match a man's yearly pay</span><span class="mono" id="o-d">–</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="solutions">
+    <div class="sec-head">
+      <div class="eyebrow">What helps</div>
+      <h2>Policies that narrow the gap</h2>
+      <p>The WEF's 2026 report says the barrier is not a lack of resources and that governments and employers can learn from policies that already work. The OECD and the ILO point to the same group of measures.</p>
+    </div>
+    <div class="helps">
+      <div><h3>Pay transparency</h3><p>Require employers to report pay by gender and publish pay ranges. Gaps are hard to defend once they are visible.</p></div>
+      <div><h3>Equal pay audits</h3><p>Review wages inside a firm regularly and correct unexplained differences between women and men in the same roles.</p></div>
+      <div><h3>Care infrastructure</h3><p>Childcare, elder care and shared parental leave let women stay in paid work and keep their careers moving.</p></div>
+      <div><h3>Formal, protected work</h3><p>Minimum wage enforcement and written contracts help the informal workers who make up most of India's women workers.</p></div>
+      <div><h3>Skills and pathways</h3><p>Training, access to finance and routes into higher-paying sectors reduce the concentration of women in low-paid work.</p></div>
+      <div><h3>Enforcement</h3><p>Equal pay laws only work when workers can complain, inspections happen and employers face real consequences.</p></div>
+    </div>
+  </section>
+
+
+  <section id="toolkit">
+    <div class="sec-head">
+      <div class="eyebrow">Your practical toolkit</div>
+      <h2>Turn information into action</h2>
+      <p>Use these tools to prepare for a pay conversation and keep your own records. You do not need to share private salary information with this page or anyone else.</p>
+    </div>
+    <div class="tool-grid">
+      <article class="tool-card">
+        <div class="eyebrow">01 / Prepare</div>
+        <h3>Build your pay conversation</h3>
+        <p>Enter a few details to create a respectful, evidence-based script you can edit before using.</p>
+        <label for="jobTitle">Your role or job title<input id="jobTitle" type="text" placeholder="e.g. Accounts assistant"></label>
+        <div class="field-row">
+          <label for="currentPay">Current monthly pay (₹)<input id="currentPay" type="number" min="0" step="500" placeholder="e.g. 28000"></label>
+          <label for="targetPay">Pay you want to discuss (₹)<input id="targetPay" type="number" min="0" step="500" placeholder="e.g. 33000"></label>
+        </div>
+        <label for="evidence">Your contributions or evidence<textarea id="evidence" placeholder="e.g. Took on monthly reporting, trained two colleagues, met targets…"></textarea></label>
+        <button type="button" id="makeScript">Create my discussion draft</button>
+        <div id="scriptOutput" class="result-box" aria-live="polite" hidden></div>
+        <button type="button" class="secondary" id="copyScript" hidden>Copy draft</button>
+        <p class="small-note">This is a conversation aid, not a guarantee of a raise. You can leave any field blank.</p>
+      </article>
+
+      <article class="tool-card">
+        <div class="eyebrow">02 / Keep records</div>
+        <h3>Wage and work log</h3>
+        <p>Record hours, agreed pay and what you received. Keeping dates and copies can help you spot discrepancies and prepare questions.</p>
+        <label for="logDate">Date<input id="logDate" type="date"></label>
+        <div class="field-row">
+          <label for="hoursWorked">Hours worked<input id="hoursWorked" type="number" min="0" step="0.5" placeholder="e.g. 8"></label>
+          <label for="payReceived">Pay received (₹)<input id="payReceived" type="number" min="0" step="1" placeholder="e.g. 900"></label>
+        </div>
+        <label for="workNotes">Work, agreement or payment notes<textarea id="workNotes" placeholder="e.g. Shift, overtime, payment date, agreed daily rate…"></textarea></label>
+        <button type="button" id="saveLog">Save entry on this device</button>
+        <div id="logStatus" class="status" aria-live="polite"></div>
+        <div id="logTableWrap"></div>
+        <div class="table-actions">
+          <button type="button" class="secondary" id="exportLog">Export CSV</button>
+          <button type="button" class="secondary" id="clearLog">Delete saved entries</button>
+        </div>
+        <p class="small-note">Entries are stored in this browser on this device using local storage. They are not sent to a server. Avoid recording sensitive details on a shared device; export or delete entries when needed.</p>
+      </article>
+
+      <article class="tool-card">
+        <div class="eyebrow">03 / Before you speak</div>
+        <h3>Fair-pay conversation checklist</h3>
+        <p>Tick what you have prepared. Your progress stays only in this page while it is open.</p>
+        <div class="check-list" id="prepChecklist">
+          <label><input type="checkbox"> I have written down my duties and responsibilities.</label>
+          <label><input type="checkbox"> I have noted results, skills, training or extra duties.</label>
+          <label><input type="checkbox"> I have checked reliable pay ranges for comparable roles, where available.</label>
+          <label><input type="checkbox"> I know the pay, hours, benefits and review date I want to discuss.</label>
+          <label><input type="checkbox"> I have saved relevant payslips, contracts, attendance or payment records.</label>
+          <label><input type="checkbox"> I have considered who I can ask for confidential advice if needed.</label>
+        </div>
+        <div class="result-box"><strong>Possible opening:</strong><br>“Could we schedule time to review my compensation? I’d like to discuss how my responsibilities and contributions align with my pay and the role’s pay range.”</div>
+      </article>
+
+      <article class="tool-card">
+        <div class="eyebrow">04 / Know your options</div>
+        <h3>If something seems wrong</h3>
+        <ul>
+          <li>Compare like with like: role, experience, location, hours, employment type and responsibilities.</li>
+          <li>Ask for the pay structure or written explanation where it is safe and appropriate.</li>
+          <li>Keep copies of contracts, payslips, messages, schedules and payment records.</li>
+          <li>Consider speaking with a trusted worker-support organisation, union, legal-aid service or labour department.</li>
+          <li>If raising the issue could put your safety or livelihood at risk, seek confidential advice first and choose the safest route for you.</li>
+        </ul>
+        <p class="small-note">This toolkit provides general information, not legal advice. Rights and complaint procedures depend on your employment situation and current local law.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="sources">
+    <div class="sec-head">
+      <div class="eyebrow">Sources</div>
+      <h2>Where the numbers come from</h2>
+    </div>
+    <ul class="sources">
+      <li><a href="https://www.weforum.org/publications/global-gender-gap-report-2026/digest/">World Economic Forum, Global Gender Gap Report 2026</a><small>Overall score, subindex scores, years to parity. Press coverage used for the India and earned-income figures: <a href="https://www.deccanchronicle.com/lifestyle/culture-and-society/global-gender-gap-narrows-but-full-parity-still-120-years-away-wef-1987882">Deccan Chronicle</a>, <a href="https://theprint.in/india/global-gender-gap-at-its-narrowest-in-20-years-but-parity-still-120-years-away-india-in-bottom-15/3044317/">ThePrint</a>, <a href="https://www.wam.ae/en/article/17fihaf-twenty-years-progress-gender-parity-now-fragile">WAM</a>.</small></li>
+      <li><a href="https://www.drishtiias.com/daily-updates/daily-news-analysis/global-gender-gap-index-2026/print_manually">Drishti IAS on the Global Gender Gap Index 2026</a><small>India's rank, economic participation rank and female labour force participation.</small></li>
+      <li><a href="https://www.gktoday.in/gender-wage-gap-highest-india-women-paid-34-men-ilo/">ILO Global Wage Report 2018–19, as summarised by GKToday</a><small>34% India hourly gap, 16% world hourly gap, 22% world monthly gap. These are older figures and the ILO's newer reports may differ.</small></li>
+      <li><a href="https://webfs.oecd.org/els-com/Family_Database/LMF_1_5_Gender_pay_gaps_for_full_time_workers.pdf">OECD Family Database, LMF1.5</a> and <a href="https://www.statista.com/chart/amp/13182/where-the-gender-pay-gap-is-widest">Statista chart on OECD data</a><small>Median full-time gap definition, OECD average of about 12%, Korea 29.3% in 2023, Spain 3.7%.</small></li>
+      <li><a href="https://theleaflet.in/equality/international-equal-pay-day-it-will-take-india-decades-to-bridge-the-gender-pay-gap">The Leaflet, International Equal Pay Day</a><small>Rural wage gaps in Kerala, Tamil Nadu and Andhra Pradesh, caste and pay.</small></li>
+      <li><a href="https://en.wikipedia.org/wiki/Gender_pay_gap_in_India">Wikipedia, Gender pay gap in India</a> and <a href="https://www.smilefoundationindia.org/blog/the-biggest-elephant-in-the-room-indias-gender-pay-gap">Smile Foundation</a><small>Full-time and part-time gaps, sticky floors, social norms around earning.</small></li>
+    </ul>
+    <p class="note" style="margin-top:20px">Go further: <a href="https://www.oecd.org/en/data/datasets/oecd-employment-database.html">OECD Employment Database</a>, <a href="https://www.ilo.org">ILO</a>, <a href="https://www.unwomen.org">UN Women</a>, <a href="https://mospi.gov.in">MoSPI for PLFS data</a>.</p>
+  </section>
+
+  <footer>
+    Educational toolkit based on the supplied pay-gap explainer. Figures come from different organisations, years and definitions, so compare charts with care and verify current local rules before acting.
+  </footer>
+</div>
+
+<script>
+(function () {
+  var CHARTS = [
+    {
+      id: 'chart-wef', title: 'How much of the gender gap is closed', sub: 'World Economic Forum, Global Gender Gap Report 2026, 145 economies. 100% means equal.',
+      mode: 'closed', max: 100, ticks: [0, 25, 50, 75, 100], unit: '%', measure: 'Gap closed',
+      rows: [
+        { l: 'Educational attainment', v: 96.9 },
+        { l: 'Health and survival', v: 96.2 },
+        { l: 'Economic participation and opportunity', v: 61.7 },
+        { l: 'Political empowerment', v: 22.1 }
+      ]
+    },
+    {
+      id: 'chart-gap', title: 'How much less women are paid', sub: 'ILO Global Wage Report 2018–19. Share of men’s pay that women lack.',
+      mode: 'gap', max: 40, ticks: [0, 10, 20, 30, 40], unit: '%', measure: 'Pay gap',
+      rows: [
+        { l: 'World, hourly', v: 16 },
+        { l: 'World, monthly', v: 22 },
+        { l: 'India, hourly', v: 34 }
+      ]
+    },
+    {
+      id: 'chart-oecd', title: 'Median full-time pay gap', sub: 'OECD data. Korea 2023, OECD average as reported by Statista, Spain as reported by Statista.',
+      mode: 'gap', max: 40, ticks: [0, 10, 20, 30, 40], unit: '%', measure: 'Pay gap',
+      rows: [
+        { l: 'South Korea', v: 29.3 },
+        { l: 'OECD average', v: 12, approx: true },
+        { l: 'Spain', v: 3.7 }
+      ]
+    },
+    {
+      id: 'chart-years', title: 'Years to full parity at the current pace', sub: 'World Economic Forum, Global Gender Gap Report 2026.',
+      mode: 'gap', max: 200, ticks: [0, 50, 100, 150, 200], unit: ' years', measure: 'Years to parity',
+      rows: [
+        { l: 'Educational attainment', v: 8 },
+        { l: 'All dimensions combined', v: 120 },
+        { l: 'Economic participation and opportunity', v: 129 },
+        { l: 'Political empowerment', v: 194 }
+      ]
+    },
+    {
+      id: 'chart-india', title: 'Inside the economic gap', sub: 'World Economic Forum 2026 scores as reported in press coverage. 100% means equal.',
+      mode: 'closed', max: 100, ticks: [0, 25, 50, 75, 100], unit: '%', measure: 'Parity score',
+      rows: [
+        { l: 'Economic participation and opportunity, world', v: 61.7 },
+        { l: 'Labour-force participation parity', v: 44.1 },
+        { l: 'India, economic participation and opportunity', v: 41.2 },
+        { l: 'Estimated earned-income parity', v: 35.1 }
+      ]
+    }
+  ];
+
+  function fmt(v) { return (Math.round(v * 10) / 10).toString(); }
+
+  function render(c) {
+    var el = document.getElementById(c.id);
+    var legend = c.mode === 'closed'
+      ? '<span><i style="background:var(--closed)"></i>Closed</span><span><i style="background:var(--gap-tint);outline:1px solid var(--gap)"></i>Still open</span>'
+      : '<span><i style="background:var(--gap)"></i>' + c.measure + '</span>';
+    var html = '<div><h3>' + c.title + '</h3><div class="sub">' + c.sub + '</div></div>';
+    html += '<div class="legend">' + legend + '</div><div class="rows">';
+    c.rows.forEach(function (r) {
+      var pct = r.v / c.max * 100;
+      var inside = pct > 84;
+      var label = (r.approx ? 'about ' : '') + fmt(r.v) + c.unit;
+      html += '<div class="row" title="' + r.l + ': ' + label + '">' +
+        '<div class="lab"><span>' + r.l + '</span></div>' +
+        '<div class="track' + (c.mode === 'closed' ? ' remaining' : '') + '">' +
+        '<div class="fill ' + (c.mode === 'closed' ? 'closed' : 'gap') + '" style="width:' + pct + '%"></div>' +
+        '<span class="val' + (inside ? ' in' : '') + '" style="' + (inside ? '' : 'left:calc(' + pct + '% + 8px)') + '">' + label + '</span>' +
+        '</div></div>';
+    });
+    html += '<div class="axis" aria-hidden="true">' + c.ticks.map(function (t) { return '<span>' + t + (c.unit.trim() === '%' ? '%' : '') + '</span>'; }).join('') + '</div></div>';
+    html += '<details class="data"><summary>View as table</summary><table><thead><tr><th>Item</th><th class="num">' + c.measure + '</th></tr></thead><tbody>' +
+      c.rows.map(function (r) { return '<tr><td style="white-space:normal">' + r.l + '</td><td class="num">' + (r.approx ? '~' : '') + fmt(r.v) + c.unit + '</td></tr>'; }).join('') +
+      '</tbody></table></details>';
+    el.innerHTML = html;
+  }
+  CHARTS.forEach(render);
+
+  // calculator
+  var pay = document.getElementById('pay');
+  var basis = document.getElementById('basis');
+  function inr(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+  function calc() {
+    var p = Math.max(0, parseFloat(pay.value) || 0);
+    var g = parseFloat(basis.value) / 100;
+    var w = p * (1 - g);
+    var m = p - w;
+    document.getElementById('o-w').textContent = inr(w);
+    document.getElementById('o-m').textContent = inr(m);
+    document.getElementById('o-y').textContent = inr(m * 12);
+    document.getElementById('o-c').textContent = inr(m * 12 * 30);
+    document.getElementById('o-d').textContent = Math.round(365 * g / (1 - g)) + ' days';
+  }
+  pay.addEventListener('input', calc);
+  basis.addEventListener('change', calc);
+  calc();
+
+  // FairPay practical tools
+  var scriptOutput = document.getElementById('scriptOutput');
+  var copyScript = document.getElementById('copyScript');
+  document.getElementById('makeScript').addEventListener('click', function () {
+    var role = document.getElementById('jobTitle').value.trim() || 'my role';
+    var current = Number(document.getElementById('currentPay').value);
+    var target = Number(document.getElementById('targetPay').value);
+    var evidence = document.getElementById('evidence').value.trim();
+    var lines = ['Subject: Request to review compensation', '', 'Hello,', '', 'Could we schedule time to review my compensation for ' + role + '? I would like to discuss how my responsibilities, skills and contributions align with the pay for this role.'];
+    if (evidence) lines.push('', 'Some contributions I would like to discuss: ' + evidence);
+    if (Number.isFinite(current) && current > 0) lines.push('', 'My current monthly pay is ₹' + Math.round(current).toLocaleString('en-IN') + '.');
+    if (Number.isFinite(target) && target > 0) lines.push('The monthly pay I would like to discuss is ₹' + Math.round(target).toLocaleString('en-IN') + '.');
+    lines.push('', 'Could you explain the criteria used to set pay for this role and what steps or timeline would be needed for a review?', '', 'Thank you,', '[Your name]');
+    scriptOutput.textContent = lines.join('\n');
+    scriptOutput.hidden = false;
+    copyScript.hidden = false;
+  });
+  copyScript.addEventListener('click', async function () {
+    try { await navigator.clipboard.writeText(scriptOutput.textContent); copyScript.textContent = 'Copied'; }
+    catch (e) { copyScript.textContent = 'Select and copy the draft'; }
+  });
+
+  var LOG_KEY = 'fairpay_wage_log_v1';
+  var logStatus = document.getElementById('logStatus');
+  function readLog() {
+    try { return JSON.parse(localStorage.getItem(LOG_KEY) || '[]'); }
+    catch (e) { return []; }
+  }
+  function safeText(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function renderLog() {
+    var entries = readLog();
+    var wrap = document.getElementById('logTableWrap');
+    if (!entries.length) { wrap.innerHTML = '<p class="small-note">No saved entries yet.</p>'; return; }
+    wrap.innerHTML = '<div class="table-scroll" style="max-height:240px;overflow:auto"><table style="min-width:500px"><thead><tr><th>Date</th><th>Hours</th><th>Pay</th><th>Notes</th></tr></thead><tbody>' +
+      entries.slice().reverse().map(function (e) { return '<tr><td>' + safeText(e.date) + '</td><td>' + safeText(e.hours) + '</td><td>₹' + safeText(e.pay) + '</td><td>' + safeText(e.notes) + '</td></tr>'; }).join('') +
+      '</tbody></table></div>';
+  }
+  document.getElementById('saveLog').addEventListener('click', function () {
+    var date = document.getElementById('logDate').value;
+    var hours = document.getElementById('hoursWorked').value;
+    var payValue = document.getElementById('payReceived').value;
+    var notes = document.getElementById('workNotes').value.trim();
+    if (!date || (hours === '' && payValue === '' && !notes)) {
+      logStatus.textContent = 'Add a date and at least one work, pay or notes detail.';
+      return;
+    }
+    var entries = readLog();
+    entries.push({date:date, hours:hours, pay:payValue === '' ? '' : String(Math.max(0, Number(payValue) || 0)), notes:notes});
+    try {
+      localStorage.setItem(LOG_KEY, JSON.stringify(entries));
+      logStatus.textContent = 'Entry saved on this device.';
+      document.getElementById('hoursWorked').value = '';
+      document.getElementById('payReceived').value = '';
+      document.getElementById('workNotes').value = '';
+      renderLog();
+    } catch (e) { logStatus.textContent = 'Could not save here. You may be using private browsing or storage may be disabled.'; }
+  });
+  document.getElementById('exportLog').addEventListener('click', function () {
+    var entries = readLog();
+    if (!entries.length) { logStatus.textContent = 'There are no entries to export.'; return; }
+    function csvCell(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
+    var csv = [['Date','Hours worked','Pay received (INR)','Notes']].concat(entries.map(function(e){return [e.date,e.hours,e.pay,e.notes];}))
+      .map(function(row){return row.map(csvCell).join(',');}).join('\r\n');
+    var blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = 'fairpay-wage-log.csv'; a.click();
+    URL.revokeObjectURL(url);
+    logStatus.textContent = 'CSV export started.';
+  });
+  document.getElementById('clearLog').addEventListener('click', function () {
+    if (confirm('Delete all wage-log entries saved in this browser? This cannot be undone.')) {
+      localStorage.removeItem(LOG_KEY); renderLog(); logStatus.textContent = 'Saved entries deleted.';
+    }
+  });
+  var today = new Date();
+  document.getElementById('logDate').value = today.getFullYear() + '-' + String(today.getMonth()+1).padStart(2,'0') + '-' + String(today.getDate()).padStart(2,'0');
+  renderLog();
+
+})();
+</script>
+
+</body></html>
